@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — GameHub</title>
+  <style>
+    :root{--bg:#0b0b0b;--muted:#9aa0a6;--accent:#00b4ff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#070707,#0f0f11);color:#fff;padding:28px;display:flex;justify-content:center}
+    .card{width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .cover-preview{height:260px;background:#222 center/cover no-repeat;position:relative}
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.2),rgba(0,0,0,0.6));}
+    .avatar{position:absolute;left:28px;bottom:-48px;width:120px;height:120px;border-radius:50%;overflow:hidden;border:6px solid #0f0f11;background:#333}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{padding:72px 28px 28px 28px}
+    h1{margin:0 0 6px 0;font-size:1.4rem;color:var(--accent)}
+    p.muted{margin:0;color:var(--muted)}
+    .controls{display:flex;gap:12px;padding:18px;border-top:1px solid rgba(255,255,255,0.02);background:rgba(0,0,0,0.02);align-items:center}
+    .file-row{display:flex;gap:10px;align-items:center}
+    label{font-size:0.9rem;color:var(--muted)}
+    input[type=file]{display:block}
+    input[type=text]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    button{background:var(--accent);border:0;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .note{padding:12px;color:var(--muted);font-size:0.9rem}
+    .row{display:flex;gap:12px;align-items:center}
+    @media (max-width:640px){.avatar{left:16px;width:92px;height:92px;bottom:-36px}.meta{padding:56px 16px 16px 16px}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div id="cover" class="cover-preview" aria-label="Profile cover preview">
+      <div class="overlay"></div>
+      <div class="avatar" title="Profile avatar" aria-hidden="false">
+        <img id="avatar-img" src="" alt="Profile avatar">
+      </div>
+    </div>
+
+    <div class="meta">
+      <h1 id="profile-name">Your name</h1>
+      <p class="muted">Use the controls below to upload or paste a URL for your cover and avatar images. Images are stored locally in your browser (localStorage) for this demo.</p>
+    </div>
+
+    <div class="controls">
+      <div class="file-row">
+        <div>
+          <label for="cover-file">Cover image (file)</label><br>
+          <input id="cover-file" type="file" accept="image/*">
+        </div>
+        <div>
+          <label for="cover-url">or Cover image (URL)</label><br>
+          <input id="cover-url" type="text" placeholder="https://example.com/cover.jpg">
+        </div>
+      </div>
+      <div class="file-row">
+        <div>
+          <label for="avatar-file">Avatar image (file)</label><br>
+          <input id="avatar-file" type="file" accept="image/*">
+        </div>
+        <div>
+          <label for="avatar-url">or Avatar image (URL)</label><br>
+          <input id="avatar-url" type="text" placeholder="https://example.com/avatar.jpg">
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button onclick="window.location.href='dashboard.html'" id="save">Save</button>
+        <button id="reset" class="secondary">Reset</button>
+      </div>
+    </div>
+
+    <div class="note">Tip: For local images use the 'file' input. For remote images use HTTPS links to avoid mixed-content blocking.</div>
+  </div>
+
+  <script>
+    const COVER_KEY = 'gamehub.profile.cover';
+    const AVATAR_KEY = 'gamehub.profile.avatar';
+
+    const coverEl = document.getElementById('cover');
+    const avatarImg = document.getElementById('avatar-img');
+    const coverFile = document.getElementById('cover-file');
+    const avatarFile = document.getElementById('avatar-file');
+    const coverUrl = document.getElementById('cover-url');
+    const avatarUrl = document.getElementById('avatar-url');
+    const saveBtn = document.getElementById('save');
+    const resetBtn = document.getElementById('reset');
+
+    function setCover(src){
+      if(!src) { coverEl.style.backgroundImage = ''; return; }
+      coverEl.style.backgroundImage = `url('${src}')`;
+      coverEl.style.backgroundSize = 'cover';
+      coverEl.style.backgroundPosition = 'center';
+    }
+    function setAvatar(src){
+      if(!src){ avatarImg.src=''; avatarImg.style.display='none'; return; }
+      avatarImg.src = src; avatarImg.style.display='block';
+    }
+
+    function readFileAsDataURL(file, cb){
+      const r = new FileReader();
+      r.onload = ()=>cb(r.result);
+      r.onerror = ()=>cb(null);
+      r.readAsDataURL(file);
+    }
+
+    // load from localStorage on init
+    (function init(){
+      try{
+        const c = localStorage.getItem(COVER_KEY);
+        const a = localStorage.getItem(AVATAR_KEY);
+        if(c) setCover(c);
+        if(a) setAvatar(a);
+      }catch(e){console.warn(e)}
+    })();
+
+    coverFile.addEventListener('change', e=>{
+      const f = e.target.files && e.target.files[0]; if(!f) return;
+      readFileAsDataURL(f, data=>{ if(data) { setCover(data); coverUrl.value=''; } });
+    });
+    avatarFile.addEventListener('change', e=>{
+      const f = e.target.files && e.target.files[0]; if(!f) return;
+      readFileAsDataURL(f, data=>{ if(data) { setAvatar(data); avatarUrl.value=''; } });
+    });
+
+    coverUrl.addEventListener('change', ()=>{ const v=coverUrl.value.trim(); if(v) setCover(v); });
+    avatarUrl.addEventListener('change', ()=>{ const v=avatarUrl.value.trim(); if(v) setAvatar(v); });
+
+    saveBtn.addEventListener('click', ()=>{
+      try{
+        const bg = coverEl.style.backgroundImage || '';
+        // extract url(...) value if present
+        const m = bg.match(/url\(["']?(.*?)["']?\)/);
+        const coverSrc = m ? m[1] : '';
+        const avatarSrc = avatarImg.src || '';
+        if(coverSrc) localStorage.setItem(COVER_KEY, coverSrc);
+        if(avatarSrc) localStorage.setItem(AVATAR_KEY, avatarSrc);
+        alert('Profile images saved locally in this browser.');
+      }catch(e){console.warn(e); alert('Failed to save');}
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      if(confirm('Reset profile images?')){
+        localStorage.removeItem(COVER_KEY); localStorage.removeItem(AVATAR_KEY);
+        setCover(''); setAvatar(''); coverFile.value=''; avatarFile.value=''; coverUrl.value=''; avatarUrl.value='';
+      }
+    });
+  </script>
+</body>
+</html>

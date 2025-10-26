@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameHub | Discover. Play. Stream.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #0e0e10;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      width: 100%;
+      background: rgba(20, 20, 20, 0.385);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #00b4ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #00b4ff;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fff;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.288), rgba(15, 15, 15, 0.495)),
+        url(icons/pxfuel.jpg)
+         center;
+      background-size: auto, cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2em;
+      color: #00b4ff;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      background-color: #00b4ff;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: #0092d6;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about {
+      padding: 100px 60px;
+      background:linear-gradient( #56026173, rgba(202, 11, 65, 0.362));
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+      color: #00b4ff;
+    }
+
+    .about p {
+      color: #bbb;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: 1.05em;
+    }
+
+    /* ===== DISCOVER SECTION ===== */
+    .discover {
+      background: #0f0f10;
+      background-image: url(icons/Image1.png);
+      background-size: cover;
+      padding: 100px 60px;
+    }
+
+    .discover h2 {
+      text-align: center;
+      color: #00b4ff;
+      font-size: 2.2em;
+      margin-bottom: 40px;
+    }
+
+    .discover-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .game-card {
+      background: #18181b;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      background: #202024;
+    }
+
+    .game-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .game-card h3 {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .game-card p {
+      color: #aaa;
+      font-size: 0.95em;
+    }
+
+    /* ===== COMMUNITY SECTION ===== */
+    .community {
+      background:linear-gradient( #9a12126d, rgba(12, 12, 12, 0.722));
+      padding: 100px 60px;
+      text-align: center;
+    }
+
+    .community h2 {
+      color: #00b4ff;
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    .community p {
+      max-width: 750px;
+      margin: 0 auto 40px auto;
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    .community button {
+      background-color: #00b4ff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .community button:hover {
+      background-color: #0092d6;
+    }
+
+    /* ===== STREAM SECTION ===== */
+    .streams {
+      background: #0f0f10;
+      padding: 100px 60px;
+      text-align: center;
+    }
+
+    .streams h2 {
+      color: #00b4ff;
+      font-size: 2.2em;
+      margin-bottom: 25px;
+    }
+
+    .stream-vid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .stream {
+      width: 320px;
+      background: #18181b;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .stream:hover {
+      transform: scale(1.03);
+    }
+
+    .stream iframe {
+      width: 100%;
+      height: 180px;
+      border: none;
+    }
+
+    .stream p {
+      padding: 10px;
+      color: #ccc;
+      font-size: 0.95em;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9em;
+    }
+
+    footer span {
+      color: #00b4ff;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 25px;
+      }
+
+      .hero h1 {
+        font-size: 2.3em;
+      }
+
+      .about, .discover, .community, .streams {
+        padding: 80px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">GameHub</div>
+    <ul>
+      <li><a href="Login.html">Login</a></li>
+      <li><a href="Store.html">Discover</a></li>
+      <li><a href="Community.html">Community</a></li>
+      <li><a href="Streams.html">Streams</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <h1>Welcome to GameHub</h1>
+    <p>Where gamers unite to discover, play, and broadcast their passion. Explore the latest releases, connect with communities, and stream your greatest moments—all in one place.</p>
+    <button onclick="scrollToAbout()">Learn More</button>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <h2>About GameHub</h2>
+    <p>GameHub is a digital platform built for the modern gamer. Whether you’re looking to explore new titles, manage your library, or showcase your skills live, GameHub gives you the tools to do it all. We bridge the gap between gaming, streaming, and community—so you can focus on what truly matters: playing your best game.</p>
+  </section>
+
+  <!-- ===== DISCOVER ===== -->
+  <section class="discover">
+    <h2>Discover New Games</h2>
+    <div class="discover-grid">
+      <div class="game-card">
+        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg" alt="Apex Legends">
+        <h3>Apex Legends</h3>
+        <p>Battle royale meets hero shooter. Join the legends in the arena.</p>
+      </div>
+      <div class="game-card">
+        <img src="icons/pxfuel3.jpg" alt="Grand Theft Auto VI cover art" title="Grand Theft Auto VI">
+        <h3>Grand Theft Auto VI</h3>
+        <p>Crime, chaos, and open-world freedom. Los Santos awaits you.</p>
+      </div>
+      <div class="game-card">
+        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077">
+        <h3>Cyberpunk 2077</h3>
+        <p>Step into the neon city of Night City. Live beyond limits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMMUNITY ===== -->
+  <section class="community">
+    <h2>Join the Community</h2>
+    <p>Connect with players across the world. Share highlights, discuss game strategies, and be part of a growing ecosystem of passionate gamers. At GameHub, every player has a voice.</p>
+    <button onclick="window.location.href='Login.html'">Visit Community</button>
+  </section>
+
+  <!-- ===== STREAMS ===== -->
+  <section class="streams">
+    <h2>Live Streams</h2>
+    <div class="stream-vid">
+      <div class="stream">
+        <iframe title="Live Gameplay – Apex Legends" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <p>Live Gameplay – Apex Legends</p>
+      </div>
+      <div class="stream">
+        <iframe title="Night City Adventures – Cyberpunk 2077" src="https://www.youtube.com/embed/aqz-KE-bpKQ" allowfullscreen></iframe>
+        <p>Night City Adventures – Cyberpunk 2077</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © <span>GameHub</span> 2025. All Rights Reserved.
+  </footer>
+
+  <script>
+    function scrollToAbout() {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>

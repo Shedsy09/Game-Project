@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page | Smart Style</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #80deea);
+      display: flex; justify-content: center; align-items: center; height: 100vh;
+    }
+    .login-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 380px;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .login-container h2 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 25px;
+    }
+    .toggle-form {
+      display: flex; justify-content: center; margin-bottom: 20px;
+    }
+    .toggle-form button {
+      background: none; border: none; padding: 10px 20px; font-size: 16px; cursor: pointer;
+      color: #555;
+      transition: color .3s;
+    }
+    .toggle-form button.active {
+      color: #00796b;
+      border-bottom: 2px solid #00796b;
+    }
+    .input-group { margin-bottom: 20px; }
+    .input-group label {
+      display: block; margin-bottom: 8px; color: #555; font-weight: 500;
+    }
+    .input-group input {
+      width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 10px;
+      transition: .3s;
+    }
+    .input-group input:focus {
+      border-color: #26a69a;
+      outline: none;
+      box-shadow: 0 0 5px rgba(38,166,154,0.5);
+    }
+    .login-btn {
+      width: 100%; padding: 14px; background: #26a69a;
+      color: white; font-size: 16px; border: none; border-radius: 10px;
+      cursor: pointer; transition: background .3s;
+    }
+    .login-btn:hover {
+      background: #00796b;
+    }
+    .divider {
+      text-align: center; margin: 20px 0; color: #999; position: relative;
+    }
+    .divider::before, .divider::after {
+      content: ''; position: absolute; top: 50%; width: 40%; height: 1px;
+      background: #ccc;
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    .social-login {
+      display: flex; justify-content: center; gap: 15px;
+    }
+    .social-btn {
+      border: 1px solid #ccc; border-radius: 50%; width: 45px; height: 45px;
+      display: flex; justify-content: center; align-items: center; cursor: pointer; transition: .3s;
+    }
+    .social-btn:hover {
+      transform: scale(1.1); box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .social-btn img { width: 24px; height: 24px; }
+    .footer-text {
+      text-align: center; margin-top: 25px; color: #555; font-size: 14px;
+    }
+    .footer-text a {
+      color: #00796b; text-decoration: none; font-weight: 500;
+    }
+    .footer-text a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Welcome Back</h2>
+    <form id="authForm">
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="example@email.com" required />
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="login-btn">Log In</button>
+    </form>
+    <div class="divider">or continue with</div>
+    <div class="social-login">
+      <div class="social-btn"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" alt="Google" /></div>
+      <div class="social-btn"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/apple.svg" alt="Apple" /></div>
+      <div class="social-btn"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" /></div>
+    </div>
+    <div class="footer-text">
+      Don’t have an account? <a href="Sign.html" >Sign Up</a>
+    </div>
+  </div>
+  <script>
+    const btnSignIn = document.getElementById('btnSignIn');
+    const btnSignUp = document.getElementById('btnSignUp');
+    const linkSwitch = document.getElementById('linkSwitch');
+    const authForm = document.getElementById('authForm');
+
+    // Toggle form mode
+    function setMode(mode) {
+      if(mode === 'signin') {
+        btnSignIn.classList.add('active');
+        btnSignUp.classList.remove('active');
+        authForm.querySelector('.login-btn').textContent = 'Log In';
+      } else {
+        btnSignIn.classList.remove('active');
+        btnSignUp.classList.add('active');
+        authForm.querySelector('.login-btn').textContent = 'Create Account';
+      }
+    }
+
+    btnSignIn.addEventListener('click', () => setMode('signin'));
+    linkSwitch.addEventListener('click', (e) => {
+      e.preventDefault();
+      setMode(btnSignUp.classList.contains('active') ? 'signin' : 'signup');
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      if(email && password) {
+        alert(`${btnSignUp.classList.contains('active') ? 'Account created for' : 'Logged in as'} ${email}`);
+      } else {
+        alert('Please fill in both email and password.');
+      }
+    });
+  </script>
+</body>
+</html>

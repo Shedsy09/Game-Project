@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GameHub Community Page</title>
+  <meta name="description" content="Interactive Community Page prototype inspired by a Dribbble shot. Same structure, different colors." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep midnight */
+      --card:#0b1220;
+      --muted:#9aa6bf;
+      --accent:#7c5cff; /* main accent */
+      --accent-2:#5eead4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --shadow: 0 6px 20px rgba(3,6,23,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg) 0%, #071425 100%); color:#e6eef8;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:36px; box-sizing:border-box;
+    }
+    .container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700}
+    .logo h1{font-size:18px;margin:0}
+    .top-actions{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#041027;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);}
+
+    /* left column */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .profile{display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;background:#061223;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent-2);font-size:20px}
+    .meta h3{margin:0;font-size:16px}
+    .meta p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{flex:1;background:var(--glass);padding:10px;border-radius:10px;font-size:13px;text-align:center}
+
+    /* filters */
+    .searchbox{display:flex;gap:8px;margin-top:14px}
+    .searchbox input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .chip{display:inline-block;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);margin:6px 6px 0 0;font-size:13px;cursor:pointer}
+    .chip.active{background:linear-gradient(90deg, rgba(124,92,255,0.12), rgba(94,234,212,0.06));border-color:rgba(124,92,255,0.2)}
+
+    /* main feed */
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .toolbar .left{display:flex;gap:12px;align-items:center}
+    .toolbar .right{display:flex;gap:8px;align-items:center}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:1000px){.container{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.avatar{width:56px;height:56px}}
+    @media (max-width:680px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,20,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .card .user{display:flex;gap:12px;align-items:center}
+    .card .user .pic{width:42px;height:42px;border-radius:10px;background:#061223;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .card h4{margin:8px 0 6px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .card .tags{margin-top:8px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:12px;margin-right:6px}
+    .card .actions{display:flex;gap:8px;margin-top:12px;align-items:center}
+    .follow{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--accent);cursor:pointer}
+    .join{flex:1;text-align:right}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:28px}
+    .modal{background:linear-gradient(180deg,#041027,#071425);padding:20px;border-radius:18px;max-width:760px;width:100%}
+    .modal .close{float:right;border:none;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">C</div>
+      <div>
+        <h1>Community</h1>
+        <div class="muted small">Connect • Share • Grow</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="newPostBtn">New Post</button>
+      <button class="btn" id="signupBtn">Create Community</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="panel">
+      <div class="profile">
+        <div class="avatar">SV</div>
+        <div class="meta">
+          <h3>Shedrach — Community Lead</h3>
+          <p>Designing a thriving space for creators & devs</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="small">Members</div><strong>1,248</strong></div>
+        <div class="stat"><div class="small">Groups</div><strong>18</strong></div>
+        <div class="stat"><div class="small">Active</div><strong>127</strong></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label class="small muted">Search members</label>
+        <div class="searchbox">
+          <input type="search" id="memberSearch" placeholder="Search by name, skill...">
+          <button class="btn ghost" id="clearSearch">Clear</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="small muted">Topics</div>
+        <div id="topicChips" style="margin-top:8px">
+          <!-- chips -> populated by JS -->
+        </div>
+      </div>
+
+      <footer>
+        <div class="small muted">Tip: Click a profile to view quick details. Use tags to filter posts.</div>
+      </footer>
+    </aside>
+
+    <main>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="left">
+            <div class="small muted">Showing</div>
+            <select id="filterType">
+              <option value="all">All Posts</option>
+              <option value="events">Events</option>
+              <option value="announcements">Announcements</option>
+              <option value="discussions">Discussions</option>
+            </select>
+            <div class="small muted">Sort</div>
+            <select id="sortBy">
+              <option value="recent">Newest</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+          <div class="right">
+            <div class="small muted">View</div>
+            <button class="btn ghost" id="toggleView">Grid</button>
+          </div>
+        </div>
+
+        <div id="feed" class="grid">
+          <!-- cards -> populated by JS -->
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // -- Dummy data
+    const posts = [
+      {id:1, author:'Amina O.', role:'Designer', title:'UI Critique Session', body:'Join us for a live UI critique on Friday — bring your screens!', tags:['events','design'], likes:64, members:12, img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=60'},
+      {id:2, author:'John K.', role:'Frontend Dev', title:'Component Library Discussion', body:'Planning a component library — use cases, tokens, and accessibility.', tags:['discussions','web'], likes:112, members:32, img:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=60'},
+      {id:3, author:'Gina P.', role:'PM', title:'Sprint Retro', body:'Suggestions for improving our sprint cadence and PR reviews.', tags:['announcements','process'], likes:18, members:4, img:'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=60'},
+      {id:4, author:'Liam R.', role:'Backend', title:'Scaling Postgres', body:'Lessons from scaling Postgres to 2TB. Q&A included.', tags:['discussions','tech'], likes:203, members:89, img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=60'},
+      {id:5, author:'Nia S.', role:'Community', title:'New Member Onboarding', body:'A walkthrough of how we onboard contributors and volunteers.', tags:['announcements','community'], likes:91, members:21, img:'https://images.unsplash.com/photo-1523978591478-c753949ff840?auto=format&fit=crop&w=600&q=60'},
+      {id:6, author:'Olu A.', role:'Designer', title:'Design Tokens Workshop', body:'Hands-on workshop building tokens with CSS custom properties.', tags:['events','design','web'], likes:44, members:16, img:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=60'}
+    ];
+
+    const topics = ['all','design','web','tech','community','events','discussions','announcements'];
+
+    // -- DOM refs
+    const topicChips = document.getElementById('topicChips');
+    const feed = document.getElementById('feed');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+    const memberSearch = document.getElementById('memberSearch');
+    const clearSearch = document.getElementById('clearSearch');
+    const filterType = document.getElementById('filterType');
+    const sortBy = document.getElementById('sortBy');
+    const toggleView = document.getElementById('toggleView');
+
+    // State
+    let activeTopic = 'all';
+    let view = 'grid';
+
+    // -- init
+    function init(){
+      renderTopicChips();
+      renderFeed(posts);
+      attachHandlers();
+    }
+
+    function renderTopicChips(){
+      topicChips.innerHTML = '';
+      topics.forEach(t=>{
+        const d = document.createElement('div');
+        d.className = 'chip ' + (t==='all'? 'active':'');
+        d.textContent = t.charAt(0).toUpperCase()+t.slice(1);
+        d.dataset.topic = t;
+        d.addEventListener('click', ()=>{
+          document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+          d.classList.add('active');
+          activeTopic = t;
+          applyFilters();
+        });
+        topicChips.appendChild(d);
+      })
+    }
+
+    function renderFeed(list){
+      feed.innerHTML = '';
+      list.forEach(post=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="user">
+            <div class="pic">${initials(post.author)}</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="small muted">${post.role}</div>
+                  <h4>${escapeHtml(post.title)}</h4>
+                </div>
+                <div class="small muted">${post.likes} ❤</div>
+              </div>
+              <p>${escapeHtml(post.body)}</p>
+              <div class="tags">
+                ${post.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}
+              </div>
+              <div class="actions">
+                <button class="follow" data-id="${post.id}">Follow</button>
+                <div class="join"><button class="btn" data-id="${post.id}">Join</button></div>
+              </div>
+            </div>
+          </div>
+        `;
+        // click to open modal
+        card.querySelector('h4').addEventListener('click', ()=>openModal(post));
+        card.querySelector('.btn').addEventListener('click', (e)=>{
+          e.stopPropagation();
+          joinPost(post.id);
+        });
+        card.querySelector('.follow').addEventListener('click', (e)=>{
+          e.stopPropagation();
+          toggleFollow(e.currentTarget);
+        });
+        feed.appendChild(card);
+      })
+    }
+
+    function applyFilters(){
+      let list = posts.slice();
+      const memberQuery = memberSearch.value.trim().toLowerCase();
+      if(activeTopic && activeTopic !== 'all'){
+        list = list.filter(p=>p.tags.includes(activeTopic));
+      }
+      if(filterType.value !== 'all'){
+        list = list.filter(p=>p.tags.includes(filterType.value));
+      }
+      if(memberQuery){
+        list = list.filter(p=>p.author.toLowerCase().includes(memberQuery) || p.body.toLowerCase().includes(memberQuery));
+      }
+      if(sortBy.value === 'popular') list.sort((a,b)=>b.likes - a.likes);
+      else list.sort((a,b)=>b.id - a.id);
+      renderFeed(list);
+    }
+
+    function attachHandlers(){
+      closeModal.addEventListener('click', closeModalFunc);
+      modalBackdrop.addEventListener('click', (e)=>{ if(e.target===modalBackdrop) closeModalFunc(); });
+      memberSearch.addEventListener('input', debounce(applyFilters, 250));
+      clearSearch.addEventListener('click', ()=>{ memberSearch.value=''; applyFilters(); });
+      filterType.addEventListener('change', applyFilters);
+      sortBy.addEventListener('change', applyFilters);
+      toggleView.addEventListener('click', ()=>{
+        view = view==='grid'? 'list':'grid';
+        toggleView.textContent = view==='grid'? 'Grid':'List';
+        feed.style.gridTemplateColumns = view==='grid'? 'repeat(3,1fr)': 'repeat(1,1fr)';
+      });
+      document.getElementById('newPostBtn').addEventListener('click', ()=>{
+        openComposer();
+      });
+      document.getElementById('signupBtn').addEventListener('click', ()=>{
+        alert('Create Community — placeholder action');
+      });
+    }
+
+    function openModal(post){
+      modalContent.innerHTML = `
+        <div style="display:flex;gap:14px">
+          <img src="${post.img}" style="width:160px;height:110px;object-fit:cover;border-radius:10px"/>
+          <div>
+            <h2 style="margin:0">${escapeHtml(post.title)}</h2>
+            <div class="muted small">by ${escapeHtml(post.author)} • ${post.role}</div>
+            <p style="margin-top:8px">${escapeHtml(post.body)}</p>
+            <div style="margin-top:10px">${post.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" onclick="joinPost(${post.id})">Join</button>
+              <button class="btn ghost" onclick="toggleFollowDirect(${post.id})">Follow</button>
+            </div>
+          </div>
+        </div>
+      `;
+      modalBackdrop.style.display = 'flex';
+    }
+
+    function closeModalFunc(){ modalBackdrop.style.display = 'none'; }
+
+    function joinPost(id){ alert('Joined post #' + id + ' (demo)'); }
+    function toggleFollow(btn){ btn.textContent = btn.textContent.trim()==='Follow' ? 'Following' : 'Follow'; }
+    function toggleFollowDirect(id){ alert('Toggle follow for post ' + id); }
+
+    // small utilities
+    function initials(name){ return name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase(); }
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, function(s){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s];}); }
+    function debounce(fn, t){ let id; return (...a)=>{ clearTimeout(id); id=setTimeout(()=>fn(...a), t); } }
+
+    // composer (basic)
+    function openComposer(){
+      modalContent.innerHTML = `
+        <h2>Create a post</h2>
+        <div style="display:grid;gap:8px;margin-top:8px">
+          <input id="pTitle" placeholder="Title" />
+          <textarea id="pBody" placeholder="Write something..." rows="4"></textarea>
+          <input id="pTags" placeholder="tags, comma separated" />
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn ghost" onclick="closeModalFunc()">Cancel</button>
+            <button class="btn" onclick="submitPost()">Publish</button>
+          </div>
+        </div>
+      `;
+      modalBackdrop.style.display = 'flex';
+    }
+    function submitPost(){
+      const title = document.getElementById('pTitle').value.trim();
+      const body = document.getElementById('pBody').value.trim();
+      const tags = document.getElementById('pTags').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if(!title || !body){ alert('Title and body required'); return; }
+      const id = posts.length + 1;
+      posts.unshift({id, author:'You', role:'Member', title, body, tags, likes:0, members:0, img:'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=600&q=60'});
+      closeModalFunc(); applyFilters();
+    }
+
+    // bootstrap
+    init();
+  </script>
+</body>
+</html>

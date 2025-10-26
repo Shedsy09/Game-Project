@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GameHub_Library</title>
+  <meta name="description" content="GameHub — Your Games. One Library. Play, manage, and track progress." />
+  <style>
+    :root{
+      --bg: #0b0b0b;
+      --card: #0f0f10;
+      --muted: #9aa0a6;
+      --accent: #ff3c00;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.7);
+      --glass-2: rgba(255,255,255,0.02);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: linear-gradient(180deg,#060606 0%, #0f0f11 100%);
+      color:#e8e8e8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      align-items:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+    }
+
+    header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+    header h1{
+      margin:0;font-size:1.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);
+    }
+    header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* Controls */
+    .controls{
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .search{
+      display:flex;align-items:center;background:var(--glass);padding:8px 12px;border-radius:10px;gap:8px;
+      min-width:200px;
+    }
+    .search input{background:transparent;border:0;outline:none;color:inherit;font-size:0.95rem}
+
+    select,button{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.04);
+      color:inherit;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:0.95rem
+    }
+    select:focus,button:focus,.search input:focus{outline:2px solid rgba(255,60,0,0.12)}
+
+    .actions{display:flex;gap:8px}
+
+    /* Grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.02);
+      display:flex;flex-direction:column;min-height:220px;
+    }
+
+    .cover{
+      height:120px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#ffffff00;font-weight:700;font-size:1.05rem
+    }
+  .cover img.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+  /* debug helper: visible outline so we can tell if the <img> exists */
+  .cover img.cover-img.debug-outline{outline:3px solid rgba(0,255,0,0.65)}
+    .cover .badge{position:relative;z-index:1}
+
+    .meta{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta .title{font-size:1rem;font-weight:700}
+    .meta .genre{font-size:0.85rem;color:var(--muted)}
+
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    .badge{
+      font-size:0.78rem;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,0.25);-webkit-animation:none;animation:none;
+    }
+
+    .controls-bottom{display:flex;gap:8px;align-items:center}
+
+    .btn{
+      padding:8px 12px;border-radius:8px;border:0;background:var(--glass);cursor:pointer;color:inherit;font-weight:600
+    }
+
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff6b3b);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04)}
+
+    .progress-wrap{height:8px;background:var(--glass-2);border-radius:999px;overflow:hidden}
+    .progress{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ff8a5a)}
+
+    .muted{color:var(--muted);font-size:0.85rem}
+
+    .empty{padding:40px;text-align:center;color:var(--muted);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:10px}
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* responsive */
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+      .controls{width:100%;justify-content:space-between}
+    }
+
+    /* spinner */
+    .spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.12);border-top-color:var(--accent);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* small accessibility helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+  <link rel="stylesheet" href="Store.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Library</h1>
+        <p>All games you own — play, update, or manage them from here.</p>
+      </div>
+      <div class="controls">
+        <div class="search" role="search" aria-label="Search games">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle></svg>
+          <input id="q" type="search" placeholder="Search games, tags..." aria-label="Search games" />
+        </div>
+
+        <select id="filter" aria-label="Filter games">
+          <option value="all">All</option>
+          <option value="installed">Installed</option>
+          <option value="not_installed">Not Installed</option>
+        </select>
+
+        <select id="sort" aria-label="Sort games">
+          <option value="recent">Recently Played</option>
+          <option value="playtime">Most Playtime</option>
+          <option value="alpha">A → Z</option>
+        </select>
+
+        <div class="actions">
+          <button id="install-updates" class="btn ghost" title="Install available updates">Install Updates</button>
+          <button id="add-game" class="btn primary" title="Add a new game">+ Add Game</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="grid" class="grid" aria-live="polite"></section>
+
+      <div id="empty" class="empty hidden">
+        <strong>No games found.</strong>
+        <p class="muted">Try different filters or add a new game to your library.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>© 2025 GameHub</div>
+      <div class="muted">Local data — not connected to backend (demo)</div>
+    </footer>
+  </div>
+
+    <template id="card-tpl">
+    <article class="card" tabindex="0">
+      <div class="cover" role="img" aria-hidden="true">
+  <img class="cover-img" src="%image%" alt="%title%" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;600&quot; height=&quot;120&quot;><rect width=&quot;100%25&quot; height=&quot;100%25&quot; fill=&quot;#222&quot;/><text x=&quot;50%25&quot; y=&quot;50%25&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#bbb&quot; font-family=&quot;Arial&quot; font-size=&quot;20&quot;>No image</text></svg>';" />
+        <div class="badge" style="margin-right:auto">%badge%</div>
+      </div>
+      <div class="meta">
+        <div class="row">
+          <div>
+            <div class="title">%title%</div>
+            <div class="genre">%genre% • %hours% hrs</div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">Last played</div>
+            <div class="muted">%last%</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true"><div class="progress" data-progress="%progress%"></div></div>
+
+        <div class="controls-bottom">
+          <div style="flex:1">
+            <button class="btn primary action-play" data-id="%id%">%primaryBtn%</button>
+            <button class="btn ghost action-secondary" data-id="%id%">%secondaryBtn%</button>
+          </div>
+          <div style="min-width:90px;text-align:right">
+            <div class="muted">%statusText%</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+<script src="Store.js"></script>
+ 
+</body>
+</html>

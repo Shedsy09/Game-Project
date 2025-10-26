@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameHub Player Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #0f1117;
+      color: #fff;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background-color: #141820;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 10px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00c6ff;
+    }
+
+    .nav {
+      flex-grow: 1;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ccc;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: 5px 0;
+      transition: 0.2s;
+    }
+
+    .nav a:hover, .nav a.active {
+      background-color: #1e2635;
+      color: #00c6ff;
+    }
+
+    .bottom-links a {
+      color: #888;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: block;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .bottom-links a:hover {
+      background-color: #1e2635;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      flex: 1;
+      background-color: #0f1117;
+      padding: 20px 30px;
+      overflow-y: auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #00c6ff;
+      cursor: pointer;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #1e2635, #252d3c);
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .header-text p {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .header-actions button {
+      background-color: #00c6ff;
+      border: none;
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .stat-card {
+      background-color: #181c25;
+      flex: 1 1 24%;
+      margin: 10px;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      background-color: #1e2635;
+    }
+
+    .stat-card h3 {
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+
+    .stat-card p {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #00c6ff;
+    }
+
+    /* LEADERBOARD */
+    .leaderboard {
+      background-color: #181c25;
+      border-radius: 12px;
+      margin-top: 40px;
+      padding: 20px;
+    }
+
+    .leaderboard h3 {
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: #1e2635;
+      color: #00c6ff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #141820;
+    }
+
+    tr:hover {
+      background-color: #1e2635;
+    }
+
+    .rank {
+      color: gold;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div>
+      <div class="logo">🎮 GameHub</div>
+      <div class="nav">
+        <a href="Community.html">👥 Community</a>
+        <a href="Streams.html">📺 Streams</a>
+        <a href="Achievements.html">🏆 Achievements</a>
+        <a href="Profile.html">⚙️ Profile</a>
+      </div>
+    </div>
+    <div class="bottom-links">
+      <a href="#">💬 Feedback</a>
+      <a href="#">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="top-bar">
+      <h1>Player Dashboard</h1>
+      <div class="profile">
+        <span>Shedrach</span>
+        <img src="" alt="Profile" id="profilePic">
+      </div>
+    </div>
+
+    <div class="header-card">
+      <div class="header-text">
+        <h2>Inside the Fire 🔥</h2>
+        <p>Welcome to GameHub — explore leaderboards, track your stats, and challenge the top players.</p>
+      </div>
+      <div class="header-actions">
+        <button>Upgrade Account</button>
+        <button>Invite Friends</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Rank</h3>
+        <p>Challenger</p>
+      </div>
+      <div class="stat-card">
+        <h3>Win Rate</h3>
+        <p>64%</p>
+      </div>
+      <div class="stat-card">
+        <h3>KDA</h3>
+        <p>5.23</p>
+      </div>
+      <div class="stat-card">
+        <h3>Games Played</h3>
+        <p>63</p>
+      </div>
+    </div>
+
+    <div class="leaderboard">
+      <h3>Leaderboard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Place</th>
+            <th>Player</th>
+            <th>Matches</th>
+            <th>Win Rate</th>
+            <th>KDA</th>
+            <th>Rank</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>BabyKnight</td><td>42-21</td><td>64%</td><td>5.23</td><td class="rank">Challenger</td></tr>
+          <tr><td>2</td><td>Rootless</td><td>42-21</td><td>64%</td><td>5.23</td><td class="rank">Challenger</td></tr>
+          <tr><td>3</td><td>Teodorr2000</td><td>42-21</td><td>64%</td><td>5.23</td><td class="rank">Challenger</td></tr>
+          <tr><td>4</td><td>FlyWithMe</td><td>20-21</td><td>49%</td><td>3.16</td><td>Grandmaster</td></tr>
+          <tr><td>5</td><td>Pudge</td><td>20-21</td><td>49%</td><td>3.11</td><td>Master</td></tr>
+          <tr><td>6</td><td>Rens</td><td>20-21</td><td>49%</td><td>3.01</td><td>Master</td></tr>
+          <tr><td>7</td><td>Kimberly</td><td>12-21</td><td>34%</td><td>1.23</td><td>Gold</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Profile Picture Click Navigation
+    document.getElementById("profilePic").addEventListener("click", () => {
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>
